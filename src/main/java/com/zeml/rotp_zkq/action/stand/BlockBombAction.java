@@ -39,16 +39,13 @@ public class BlockBombAction extends StandEntityAction {
     @Override
     protected Action<IStandPower> replaceAction(IStandPower power, ActionTarget target) {
         if(power.getUser() != null){
-            Optional<KQStandEntity> kq = power.getUser().level.getEntitiesOfClass(KQStandEntity.class,power.getUser().getBoundingBox().inflate(9), EntityPredicates.ENTITY_STILL_ALIVE)
-                    .stream().filter(stand -> stand.getUser().getName().getString().equals(power.getUser().getName().getString())).findAny();
-            if(kq.isPresent()){
-                KQStandEntity kqStand = kq.get();
+            if(power.getStandManifestation() instanceof KQStandEntity){
+                KQStandEntity kqStand = (KQStandEntity) power.getStandManifestation();
                 if(kqStand.getIsBlockBomb()){
                     return InitStands.KQ_BLOCK_EXPLODE.get();
                 }
             }
         }
-
         return super.replaceAction(power, target);
     }
 
